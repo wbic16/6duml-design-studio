@@ -1,0 +1,97 @@
+# Getting Started — from your codebase, not a blank page
+
+© 2026 Phext, Inc.
+
+You already have the design. It is just trapped inside the code, where only
+running the code reveals it. This page walks it out, one sitting at a time.
+Work through it with your repository open beside you.
+
+## 1. Name your modules (Books)
+
+List the top-level modules of your system — the units you would name if
+someone asked "what are the big pieces?" Each one becomes a **Book**.
+Give each a Volume for the release line you are on (start with Volume 1)
+and write the list down. Ten to twenty Books is a healthy first pass; if
+you have eighty, group them the way you already group them in conversation.
+
+## 2. Give each module its components, files, and units
+
+Inside each Book, the pieces you actually touch get addresses:
+
+- **Chapter** — a component of the module
+- **Section** — a file
+- **Scroll** — a unit within the file (a function, a type, a protocol)
+
+You do not need all of them. Address the artifacts you *talk about* — the
+ones that come up in design arguments, bug hunts, and planning. An artifact
+nobody discusses does not need an address yet.
+
+## 3. Bind design words
+
+For each artifact you named, bind the word you already call it:
+
+```text
+word checkout 1.2.3/4.5
+word ledger 1.2.3/4.6
+```
+
+From here on you work in words. The address is underneath, exact and
+stable, but your day-to-day surface is the vocabulary you already use.
+If a word is not bound, the tooling says so, by name — bind it, or find
+the word you meant. Nothing is silently substituted.
+
+## 4. Draw the current design (phase: Source)
+
+Write your first diagram as the system *is*, projected at Source:
+
+```text
+diagram "Where we are"
+phase Source
+node checkout "Checkout component"
+node ledger "Ledger component"
+edge checkout -> ledger : depends "posts entries"
+```
+
+One statement per line. Nodes are artifacts, edges are typed relations.
+Resist fixing anything in this pass — a faithful picture of the current
+design is the asset everything else builds on.
+
+## 5. Walk one artifact across its phases
+
+Pick the artifact that hurts the most. Look at its address in each phase:
+
+- **Requirements** — what was asked of it
+- **Design** — what was decided about it
+- **Source** — what it is
+- **Tests** — what is proven about it
+- **Regressions** — where it has broken before
+- **Docs** — what is written about it
+
+The gaps are the finding. An artifact with Source and nothing else is a
+liability you can now *see*. This walk — same address, every Collection —
+is the trace. There is nothing else to learn; the geometry does it.
+
+## 6. Project the design you want (phase: Design)
+
+Write the second diagram at Design: the same words, the edges as they
+should be. The diff between the two diagrams, address by address, is your
+migration plan — stated in the design's own terms, not in tickets.
+
+## 7. Render and interrogate
+
+Render any diagram to SVG swimlanes to see it whole — one lane per phase,
+the design laid out across its own lifecycle. Then, when the record is
+large enough that *you* are no longer the fastest way to query it, stand up
+the Design Oracle (`oracle/6duml-design-oracle-chatgpt-kit.md`) over the
+record and start asking it questions by address. Where the record is
+silent, it will tell you — and name the scroll that would settle it.
+
+## Where to go next
+
+- The worked example, `examples/nova-fox/design.6duml`, is a full design
+  record in this notation — including how a real project binds its words
+  and folds feedback into the graph.
+- `docs/design-words.md` covers the lexicon discipline in full.
+- The notation itself is specified by its source: `src/uml6d.rs` for the
+  semantics, `src/uml6d_diagram.rs` for the diagram language and renderer.
+  Both build and run in wbic16/phext-lattice.
