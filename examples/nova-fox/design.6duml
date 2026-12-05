@@ -70,11 +70,14 @@ word audiofeedback 1.2.10/1.1
 word atmosphere 1.2.11/1.1
 word telemetry 1.2.12/1.1
 word sandgrains 1.2.13/1.1
+word historicvariants 1.2.14/1.1
 word chemistry 1.2.15/1.1
 word atlas 1.2.16/1.1
 word laboratory 1.2.17/1.1
 word five 1.2.18/1.1
 word sky 1.2.19/1.1
+word snapshots 1.2.20/1.1
+word fullsnapshots 1.2.21/1.1
 
 # --- Book 1: Feedback (Requirements lane content, projected at Design) ---
 node feedback "Feedback corpus root: every playtest batch and verdict, EE 153 to EE 1658" @ Requirements

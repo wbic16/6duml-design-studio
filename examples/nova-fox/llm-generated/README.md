@@ -16,7 +16,7 @@ python3 llm/generate_skills.py examples/nova-fox/design.6duml --out examples/nov
 
 What the emitter parsed from `examples/nova-fox/design.6duml`:
 
-- Project: **Nova Fox design** — 161 nodes, 104 typed edges, 39 bound
+- Project: **Nova Fox design** — 161 nodes, 104 typed edges, 42 bound
   design words, 4 Books (modules).
 - Phase coverage as parsed: Meta 3 · Requirements 23 · Design 135 ·
   Source 0 · Tests 0 · Regressions 0 · Docs 0 · Whitepapers 0 ·

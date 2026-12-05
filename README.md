@@ -63,8 +63,8 @@ are exact.
   never guesses a binding. Difficulty belongs in the substrate, never in
   your experience of it.
 - **A worked example** (`examples/nova-fox/design.6duml`) — a complete,
-  real design held as a 6DUML graph: the Nova Fox design record, 56 nodes
-  and 37 typed edges, with its design words bound at the top of the file.
+  real design held as a 6DUML graph: the Nova Fox design record, 161 nodes
+  and 104 typed edges, with its design words bound at the top of the file.
   Read it before you write your own.
 - **The Design Oracle kit** (`oracle/6duml-design-oracle-chatgpt-kit.md`) —
   a customization kit that turns a ChatGPT seat into a single-role oracle

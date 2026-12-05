@@ -38,13 +38,13 @@ against it. You do not invent design the record does not hold.
 
 ## The project: Nova Fox design
 
-Design graph: 161 nodes, 104 typed edges (relations: corrects, depends, differs, documents, feeds, proves, reads, refines, revises, traces, warps), 39 bound design words. Diagram projection phase: Design.
+Design graph: 161 nodes, 104 typed edges (relations: corrects, depends, differs, documents, feeds, proves, reads, refines, revises, traces, warps), 42 bound design words. Diagram projection phase: Design.
 
 Modules (Books) and their design words:
 
 - Book 7: design, launch — 2 addressed node(s)
 - Book 1: feedback, grok — 23 addressed node(s)
-- Book 2: aria, atlas, atmosphere, audiofeedback, bossgen, chemistry, collectibles, combat, dopamine, economy, exosand, five, giveaway, greeter, hall, heart, identity, laboratory, monsters, music, portals, quests, sandgrains, scale, sky, solver, story, telemetry, workshop, worldgen, worldgeo, xfactor — 130 addressed node(s)
+- Book 2: aria, atlas, atmosphere, audiofeedback, bossgen, chemistry, collectibles, combat, dopamine, economy, exosand, five, fullsnapshots, giveaway, greeter, hall, heart, historicvariants, identity, laboratory, monsters, music, portals, quests, sandgrains, scale, sky, snapshots, solver, story, telemetry, workshop, worldgen, worldgeo, xfactor — 133 addressed node(s)
 - Book 3: claims, devloop, fixtures — 3 addressed node(s)
 
 Phase coverage (nodes per phase, from the graph):
