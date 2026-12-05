@@ -55,6 +55,18 @@ last step — not a separate chore:
      kit's setup, alongside the kit itself.
    - Any other host or a local model: use the generated
      `generic/system-prompt.md` as the system prompt.
+5. **Guard against divergence.** Ingestion is not the end of the
+   contract — design and code keep moving, and the standing guard is
+   `../scripts/check_divergence.py`: run it with `--design` and
+   `--code` (and `--generated` pointing at the tracer's output) and it
+   warns, by name, where the two have diverged — design words with no
+   code, code files with no design word, `depends` edges the code
+   shows no path for (and traced dependencies the design does not
+   hold), unbound design words, and generated artifacts a fresh trace
+   no longer reproduces. It ends with a `DIVERGENCES: n` line — or an
+   explicit `CLEAN` when there are none — and `--strict` makes a
+   nonzero count fail, so a CI job or an agent can gate on it.
+   Warnings never modify anything; they name the place to look.
 
 Proof that step 3 is real, not a mock-up: the generated pack for the
 Studio's worked example is committed at
@@ -62,6 +74,10 @@ Studio's worked example is committed at
 produced it recorded in its README. Proof for step 2 is at
 `../examples/nova-fox/trace-generated/` (a real tree traced, one
 human document correctly skipped) and `../examples/self-trace/`.
+Proof for step 5 is at `../examples/nova-fox/divergence-check/` —
+the worked example's design checked against its demo code: 39
+divergences, each one named, with the mapping rule stated and the
+coverage of every warning class shown.
 
 ## What is built, and what is only specified
 
@@ -69,14 +85,20 @@ human document correctly skipped) and `../examples/self-trace/`.
   per-project generator (`generate_skills.py`) — run it and the files
   above appear, seeded with your graph; the code tracer
   (`../scripts/trace_design.py`) for Rust, JavaScript, and Python
-  trees; and a grammar validator for `.6duml` diagrams
-  (`../scripts/validate_6duml.py`).
+  trees; a grammar validator for `.6duml` diagrams
+  (`../scripts/validate_6duml.py`); and the divergence checker
+  (`../scripts/check_divergence.py`) — design-vs-code warnings with a
+  gateable `DIVERGENCES: n` summary, including staleness of generated
+  artifacts by re-derivation.
 - **Specified, not yet built:** automatic installation of the generated
   files into each host (today you copy one file — step 4 above);
-  tracing for languages beyond Rust, JavaScript, and Python; and
+  tracing for languages beyond Rust, JavaScript, and Python;
   incremental re-tracing that diffs against a previous run instead of
-  regenerating. None of these are required for the pipeline above to
-  work end to end.
+  regenerating; and body-level staleness detection inside a function
+  whose name and call structure survive (that needs a source hash
+  stamped at generation time, which trace-design does not yet stamp).
+  None of these are required for the pipeline above to work end to
+  end.
 - **Verification honesty:** the packs in this folder are verified by
   construction and read-back against the Studio's own sources. They
   have not been loaded into each host product to test them; the

@@ -29,8 +29,10 @@ Sales run through two channels:
   seeded with your design graph.
 - The ingestion tools (`scripts/`): the code tracer
   (`trace_design.py`) that generates missing design documents and
-  sequence diagrams from an existing codebase, and the `.6duml`
-  grammar validator (`validate_6duml.py`).
+  sequence diagrams from an existing codebase, the `.6duml`
+  grammar validator (`validate_6duml.py`), and the divergence
+  checker (`check_divergence.py`) that warns when a project's
+  design graph and its code have diverged.
 - The guides in this repository (README, GETTING-STARTED).
 
 The Rust sources are carried verbatim from wbic16/phext-lattice, where

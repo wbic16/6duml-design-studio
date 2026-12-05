@@ -104,6 +104,28 @@ ChatGPT via the Oracle kit, or the generic system prompt) and your
 model designs in your words, at your addresses, from the first message.
 The per-host details are in `llm/README.md` and `llm/references.md`.
 
+## 9. Watch for divergence
+
+Design and code both keep moving after ingestion, and they drift
+quietly. `scripts/check_divergence.py` is the standing guard: point it
+at your design graph and your code tree —
+
+```
+python3 scripts/check_divergence.py --design <your-design>.6duml \
+    --code <your-tree> --generated <trace-output-dir>
+```
+
+— and it warns, by name, where the two have diverged: design words
+with no code behind them, code files no design word covers, `depends`
+edges the code shows no path for (and traced dependencies the design
+never claimed), design words used but never bound, and generated
+design documents or diagrams that a fresh trace of the code no longer
+reproduces. Every run ends with a `DIVERGENCES: n` count — or an
+explicit `CLEAN` — and `--strict` turns a nonzero count into a
+failing exit, so the check can ride in CI or an agent's loop. The
+warnings change nothing; they tell you where to look, in design words,
+before the drift becomes the next archaeology project.
+
 ## Where to go next
 
 - The worked example, `examples/nova-fox/design.6duml`, is a full design
