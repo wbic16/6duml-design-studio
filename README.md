@@ -71,6 +71,29 @@ are exact.
   of your design record: it answers by address, traces artifacts across
   phases, names what the record does not hold, and surfaces neglected
   regions. An oracle of the record, not an inventor of design.
+- **LLM skill packs** (`llm/`) — the Studio's method as loadable skills
+  for whatever model you run. See the next section.
+
+## The Studio teaches your model
+
+The Studio does not just ship a notation for humans — it deploys the
+software-development method itself as **skill packs any LLM host can
+ingest**, so the model you already use gains the 6DUML design
+discipline. One host-agnostic core method (`llm/core-method.md`) is
+repackaged per host: a Claude skill (`llm/claude/SKILL.md`), a drop-in
+`AGENTS.md` for a Codex agent team (`llm/codex/AGENTS.md`), the ChatGPT
+Design Oracle kit, and a plain system prompt for any other host or a
+local model (`llm/generic/system-prompt.md`). Each platform's own
+skill-prep material is referenced in `llm/references.md`.
+
+Ingestion is automatic about skills: trace your existing code with
+`scripts/trace_design.py` and it generates the design layer you are
+missing (per-module design documents and call-flow sequence diagrams —
+skipping, never overwriting, design material you already have); then
+`llm/generate_skills.py` emits the per-host skill files **seeded with
+your project's own design graph**, so your model wakes up already
+knowing the design. The full pipeline, with committed proof runs on a
+real codebase, is in [`llm/README.md`](llm/README.md).
 
 ## Getting started
 

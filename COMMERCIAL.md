@@ -22,6 +22,15 @@ Sales run through two channels:
 - The design-words lexicon documentation (`docs/design-words.md`).
 - The worked example (`examples/nova-fox/`) and the Design Oracle kit
   (`oracle/`).
+- The LLM skill packs (`llm/`): the core method, the per-host adapters
+  (Claude skill, Codex `AGENTS.md`, ChatGPT via the Oracle kit, generic
+  system prompt), the platform references, and the per-project skill
+  generator (`llm/generate_skills.py`) that emits host skill files
+  seeded with your design graph.
+- The ingestion tools (`scripts/`): the code tracer
+  (`trace_design.py`) that generates missing design documents and
+  sequence diagrams from an existing codebase, and the `.6duml`
+  grammar validator (`validate_6duml.py`).
 - The guides in this repository (README, GETTING-STARTED).
 
 The Rust sources are carried verbatim from wbic16/phext-lattice, where

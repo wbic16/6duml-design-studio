@@ -6,6 +6,13 @@ You already have the design. It is just trapped inside the code, where only
 running the code reveals it. This page walks it out, one sitting at a time.
 Work through it with your repository open beside you.
 
+> **Shortcut for existing code:** `scripts/trace_design.py` statically
+> traces a codebase (Rust, JavaScript, Python) and generates the design
+> layer that is missing — a design document and call-flow sequence
+> diagrams per module — skipping anything you have already written.
+> Steps 1–4 below are the same walk, done by hand; run the tracer first
+> if you would rather correct a draft than start from a blank page.
+
 ## 1. Name your modules (Books)
 
 List the top-level modules of your system — the units you would name if
@@ -85,6 +92,17 @@ large enough that *you* are no longer the fastest way to query it, stand up
 the Design Oracle (`oracle/6duml-design-oracle-chatgpt-kit.md`) over the
 record and start asking it questions by address. Where the record is
 silent, it will tell you — and name the scroll that would settle it.
+
+## 8. Give it to your model
+
+Your design record is only half the asset — the other half is a model
+that works *in* it. Run
+`python3 llm/generate_skills.py <your-design>.6duml --out <dir>` and the
+Studio emits a skill file for your host, seeded with your project's own
+graph; load it (Claude skill, Codex `AGENTS.md` at your repo root,
+ChatGPT via the Oracle kit, or the generic system prompt) and your
+model designs in your words, at your addresses, from the first message.
+The per-host details are in `llm/README.md` and `llm/references.md`.
 
 ## Where to go next
 
